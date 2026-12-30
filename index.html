@@ -11,13 +11,14 @@
     button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
     button { border: 0; background: transparent; cursor: pointer; }
     h1, h2, h3, h4, p, dl, dt, dd { margin: 0; }
-    .hidden { display: none; }
     .block { display: block; }
     .inline { display: inline; }
     .inline-block { display: inline-block; }
     .flex { display: flex; }
     .inline-flex { display: inline-flex; }
     .grid { display: grid; }
+    .hidden { display: none; }
+    #loading-overlay.hidden { display: none !important; }
     .flex-1 { flex: 1 1 0%; }
     .flex-col { flex-direction: column; }
     .flex-wrap { flex-wrap: wrap; }
@@ -1665,7 +1666,7 @@
       }
       const dgCenters = dgAnchors.map((a) => a.n > 0 ? [a.sx/a.n, a.sy/a.n, a.sz/a.n + 6.0] : [-14, 0, 12]);
 
-      document.getElementById("loading-overlay").classList.add("hidden");
+      const _lo = document.getElementById("loading-overlay"); _lo.classList.add("hidden"); _lo.style.display = "none";
       document.getElementById("qa-footer").textContent =
         `v2 외피 46종 보존 + 정밀 창호·문 ${VP_OPENINGS.length}개소 개폐 가능 (클릭 시 개별 개폐)`;
 
