@@ -2263,9 +2263,9 @@
       function applyOrbitDelta(dx, dy) {
         if (state.freeOrbit) {
           const { right, up } = getCamBasis();
-          const qYaw = quatFromAxisAngle(up, -dx * 0.0058);
-          const qPitch = quatFromAxisAngle(right, -dy * 0.0058);
-          state.camRot = quatNorm(quatMul(quatMul(qPitch, qYaw), state.camRot));
+          const qYaw = qAxisAngle(up, -dx * 0.0058);
+          const qPitch = qAxisAngle(right, -dy * 0.0058);
+          state.camRot = qNorm(qMul(qMul(qPitch, qYaw), state.camRot));
         } else {
           state.yaw -= dx * 0.0058;
           state.pitch = Math.max(-1.42, Math.min(1.42, state.pitch + dy * 0.0058));
