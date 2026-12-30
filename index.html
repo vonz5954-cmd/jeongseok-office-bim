@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>(주)정석에너지솔루션 제2공장 사무동 — v2 기반 창호·문 정밀 개선 3D BIM 뷰어</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><rect x='7' y='7' width='8' height='18' rx='1.5' fill='none' stroke='%23fff' stroke-width='2'/><rect x='17' y='7' width='8' height='18' rx='1.5' fill='none' stroke='%2393c5fd' stroke-width='2'/></svg>" />
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; color-scheme: light dark; }
     body {
@@ -3170,22 +3170,6 @@
       window.addEventListener("themechange", draw);
       if (typeof ResizeObserver !== "undefined") {
         new ResizeObserver(() => draw()).observe(canvas.parentElement);
-      }
-
-      renderDiffTable();
-      selectTab("diff");
-      syncAllUI();
-      requestAnimationFrame(() => draw());
-    }
-
-    main().catch((err) => {
-      document.getElementById("loading-overlay").innerHTML =
-        `<div class="surface-card px-4 py-3 rounded-lg border border-red-500 text-xs text-red-500 font-semibold">뷰어 오류: ${err.message}</div>`;
-    });
-  </script>
-</body>
-</html>
- ResizeObserver(() => draw()).observe(canvas.parentElement);
       }
 
       renderDiffTable();
