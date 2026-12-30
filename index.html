@@ -255,38 +255,38 @@
     <header class="surface-card flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b shrink-0 z-30">
       <div class="flex items-center gap-2 min-w-0">
         <button id="btn-toggle-sidebar" type="button" aria-label="제어 패널 열기/닫기" aria-expanded="true"
-          class="surface-subtle px-2.5 py-1.5 text-xs rounded-md border font-medium hover:opacity-85">
+          class="surface-subtle px-2.5 py-1.5 text-xs rounded-md border font-medium hover:opacity-85 whitespace-nowrap shrink-0">
           ☰ 메뉴
         </button>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-sm font-bold truncate">(주)정석에너지솔루션 제2공장 사무동 — v2 기반 창호·문 정밀 개선 BIM</h1>
+            <h1 class="text-xs sm:text-sm font-bold truncate">(주)정석에너지솔루션 사무동<span class="hidden sm:inline"> — v2 기반 창호·문 정밀 개선 BIM</span></h1>
             <span class="hidden lg:inline-block px-2 py-0.5 text-[11px] font-semibold rounded-full bg-blue-600/15 text-blue-600 dark:text-blue-400 border border-blue-500/30">v2 외피 보존 · 창호·문 정밀화</span>
           </div>
-          <p class="text-[11px] text-muted truncate font-mono">
+          <p class="hidden sm:block text-[11px] text-muted truncate font-mono">
             기준 모델: 기존 v2 외피 46종 보존 + 외부 창호도(SSW1~20 · FAUD1 · FSD1~3 · SD1~2) 실측 분할·디테일 재구축
           </p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 text-xs">
+      <div class="flex items-center gap-1.5 text-xs shrink-0">
         <button id="btn-open-table" type="button"
-          class="px-2.5 py-1.5 rounded-md border border-orange-500/50 bg-orange-500/15 text-orange-600 dark:text-orange-300 font-semibold hover:opacity-90">
-          📋 창호·문 개선표
+          class="px-2.5 py-1.5 rounded-md border border-orange-500/50 bg-orange-500/15 text-orange-600 dark:text-orange-300 font-semibold hover:opacity-90 whitespace-nowrap">
+          <span class="hidden sm:inline">📋 창호·문 개선표</span><span class="sm:hidden">📋 개선표</span>
         </button>
         <button id="btn-quick-doors" type="button"
-          class="surface-subtle px-2.5 py-1.5 rounded-md border font-medium hover:opacity-85">
+          class="hidden md:inline-block surface-subtle px-2.5 py-1.5 rounded-md border font-medium hover:opacity-85 whitespace-nowrap">
           🚪 창호·문만 보기
         </button>
         <button id="btn-quick-spread" type="button"
-          class="surface-subtle px-2.5 py-1.5 rounded-md border font-medium hover:opacity-85">
+          class="hidden md:inline-block surface-subtle px-2.5 py-1.5 rounded-md border font-medium hover:opacity-85 whitespace-nowrap">
           6종 3D 나열
         </button>
         <span id="stat-badge" class="hidden xl:inline-block surface-subtle px-2 py-1.5 rounded-md border font-mono tabular-nums text-[11px]">
           로딩 중...
         </span>
         <button id="btn-reset" type="button"
-          class="px-2.5 py-1.5 rounded-md bg-blue-600 text-white font-semibold hover:bg-blue-700">
+          class="px-2.5 py-1.5 rounded-md bg-blue-600 text-white font-semibold hover:bg-blue-700 whitespace-nowrap">
           초기화
         </button>
       </div>
@@ -535,17 +535,17 @@
         </canvas>
 
         <!-- Top-Center Floating Visual Comparison Mode Bar -->
-        <div id="compare-bar" class="absolute top-3 left-1/2 -translate-x-1/2 z-20 flex flex-wrap lg:flex-nowrap items-center justify-center gap-1 px-2 py-1 rounded-full border shadow-xl max-w-[96%]"
+        <div id="compare-bar" class="absolute top-2.5 sm:top-3 left-1/2 -translate-x-1/2 z-20 flex flex-nowrap items-center gap-1 px-2 py-1 rounded-full border shadow-xl max-w-[96%] overflow-x-auto"
           style="background:rgba(15,23,42,0.92);border-color:rgba(148,163,184,0.35);color:#f8fafc;">
-          <button type="button" data-cmode="split"   class="cmode-btn whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors">⚖️ 분할 비교</button>
-          <button type="button" data-cmode="before"  class="cmode-btn whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors">🔴 수정 전(v2)</button>
-          <button type="button" data-cmode="after"   class="cmode-btn whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors">🔵 수정 후(v2+)</button>
-          <button type="button" data-cmode="overlay" class="cmode-btn whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors">🟣 겹쳐 비교</button>
+          <button type="button" data-cmode="split"   class="cmode-btn whitespace-nowrap shrink-0 px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors">⚖️ 분할 비교</button>
+          <button type="button" data-cmode="before"  class="cmode-btn whitespace-nowrap shrink-0 px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors">🔴 수정 전</button>
+          <button type="button" data-cmode="after"   class="cmode-btn whitespace-nowrap shrink-0 px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors">🔵 수정 후</button>
+          <button type="button" data-cmode="overlay" class="cmode-btn whitespace-nowrap shrink-0 px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors">🟣 겹쳐</button>
           <span class="w-px h-3.5 bg-slate-600 mx-0.5 hidden sm:inline-block shrink-0"></span>
-          <button type="button" id="btn-auto-blink" class="whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-700/80 text-slate-200 hover:bg-slate-600">
+          <button type="button" id="btn-auto-blink" class="whitespace-nowrap shrink-0 px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-700/80 text-slate-200 hover:bg-slate-600">
             🔄 자동 전/후
           </button>
-          <button type="button" id="btn-quick-open" class="whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-600/90 text-white hover:bg-emerald-500">
+          <button type="button" id="btn-quick-open" class="whitespace-nowrap shrink-0 px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-600/90 text-white hover:bg-emerald-500">
             🪟 문·창 열기
           </button>
         </div>
@@ -609,7 +609,8 @@
           </div>
           <div class="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-slate-700">
             <button id="btn-tour-prev" type="button" class="px-3 py-1.5 rounded-md bg-slate-700 text-white font-semibold hover:bg-slate-600">◀ 이전 개선점</button>
-            <span id="tour-src" clounded-md bg-blue-600 text-white font-semibold hover:bg-blue-500">다음 개선점 ▶</button>
+            <span id="tour-src" class="text-[11px] text-slate-400 truncate"></span>
+            <button id="btn-tour-next" type="button" class="px-3 py-1.5 rounded-md bg-blue-600 text-white font-semibold hover:bg-blue-500">다음 개선점 ▶</button>
           </div>
         </section>
 
@@ -639,20 +640,20 @@
           </div>
         </section>
 
-        <!-- Top-Right Compact SolidCraft-Style Quick View & Free-Orbit Pill -->
-        <div id="quick-cam-bar" class="absolute top-24 right-3 z-10 flex items-center gap-1 px-1.5 py-1 rounded-lg border shadow-lg text-[11px]"
-          style="background:rgba(15,23,42,0.84);border-color:rgba(148,163,184,0.35);color:#e2e8f0;">
+        <!-- Compact SolidCraft-Style Quick View & Free-Orbit Pill (Bottom-left on mobile, Top-right on desktop) -->
+        <div id="quick-cam-bar" class="absolute bottom-3 left-2 sm:bottom-auto sm:left-auto sm:top-24 sm:right-3 z-10 flex items-center gap-0.5 sm:gap-1 px-1.5 py-1 rounded-lg border shadow-lg text-[10px] sm:text-[11px]"
+          style="background:rgba(15,23,42,0.86);border-color:rgba(148,163,184,0.35);color:#e2e8f0;">
           <button type="button" id="btn-free-orbit" title="상하좌우 360° 자유 회전 / 수평 고정 전환"
-            class="px-2 py-0.5 rounded bg-blue-600 text-white font-semibold hover:bg-blue-500">🧭 프리 회전</button>
-          <button type="button" data-qview="iso_east" class="qview-btn px-1.5 py-0.5 rounded hover:bg-slate-700">등각</button>
-          <button type="button" data-qview="front"    class="qview-btn px-1.5 py-0.5 rounded hover:bg-slate-700">정면</button>
-          <button type="button" data-qview="rear_all" class="qview-btn px-1.5 py-0.5 rounded hover:bg-slate-700">후면</button>
-          <button type="button" data-qview="top"      class="qview-btn px-1.5 py-0.5 rounded hover:bg-slate-700">평면</button>
+            class="px-1.5 sm:px-2 py-0.5 rounded bg-blue-600 text-white font-semibold hover:bg-blue-500 whitespace-nowrap">🧭 프리<span class="hidden sm:inline"> 회전</span></button>
+          <button type="button" data-qview="iso_east" class="qview-btn px-1.5 py-0.5 rounded hover:bg-slate-700 whitespace-nowrap">등각</button>
+          <button type="button" data-qview="front"    class="qview-btn px-1.5 py-0.5 rounded hover:bg-slate-700 whitespace-nowrap">정면</button>
+          <button type="button" data-qview="rear_all" class="qview-btn px-1.5 py-0.5 rounded hover:bg-slate-700 whitespace-nowrap">후면</button>
+          <button type="button" data-qview="top"      class="qview-btn px-1.5 py-0.5 rounded hover:bg-slate-700 whitespace-nowrap">평면</button>
         </div>
 
         <!-- Bottom-Right Level Horizon Button (Smoothly resets camera roll to horizontal!) -->
         <button type="button" id="btn-level-horizon" title="기울어진 화면의 수평(Roll 0°)을 현재 시점 그대로 바로 맞춥니다 (단축키 H)"
-          class="absolute bottom-12 right-3 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full border shadow-xl text-xs font-bold transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+          class="absolute bottom-3 lg:bottom-12 right-2 sm:right-3 z-20 flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full border shadow-xl text-[11px] sm:text-xs font-bold transition-transform hover:scale-105 active:scale-95 cursor-pointer whitespace-nowrap"
           style="background:rgba(15,23,42,0.90);color:#f8fafc;border-color:rgba(96,165,250,0.65);">
           <span>📐 수평 정렬</span>
         </button>
