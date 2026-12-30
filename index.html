@@ -2209,11 +2209,6 @@
         document.getElementById("ins-name").textContent = chunk.n;
         document.getElementById("ins-storey").textContent = `${st.code} (F.L ${st.fl} mm)`;
         document.getElementById("ins-ifc").textContent = `${chunk.ifc} · ${chunk.upgraded ? "정밀 재구축(v2+)" : "v2 외피 보존"}`;
-        do   badge.style.border = `1px solid ${dg.color}66`;
-        badge.innerHTML = `<span class="swatch-dot" style="background:${dg.color}"></span>${dg.label}`;
-        document.getElementById("ins-name").textContent = chunk.n;
-        document.getElementById("ins-storey").textContent = `${st.code} (F.L ${st.fl} mm)`;
-        document.getElementById("ins-ifc").textContent = `${chunk.ifc} · ${chunk.upgraded ? "정밀 재구축(v2+)" : "v2 외피 보존"}`;
         document.getElementById("ins-mat").textContent = chunk.m || "-";
         document.getElementById("ins-src").textContent = chunk.src;
         const dx = (chunk.bb[3] - chunk.bb[0]).toFixed(1);
@@ -2263,7 +2258,18 @@
       // SolidCraft-Style Free 360° Orbit / Screen-Space Pan / Cursor Zoom / DblClick Focus
       // =====================================================================
       let lastCamera = { eye: [0, 0, 0], vp: null };
-      let dragging = false, panMode = false, l   state.camRot = qFromYawPitch(state.yaw, state.pitch);
+      let dragging = false, panMode = false, lastX = 0, lastY = 0, moved = 0;
+
+      function applyOrbitDelta(dx, dy) {
+        if (state.freeOrbit) {
+          const { right, up } = getCamBasis();
+          const qYaw = quatFromAxisAngle(up, -dx * 0.0058);
+          const qPitch = quatFromAxisAngle(right, -dy * 0.0058);
+          state.camRot = quatNorm(quatMul(quatMul(qPitch, qYaw), state.camRot));
+        } else {
+          state.yaw -= dx * 0.0058;
+          state.pitch = Math.max(-1.42, Math.min(1.42, state.pitch + dy * 0.0058));
+          state.camRot = qFromYawPitch(state.yaw, state.pitch);
         }
       }
 
